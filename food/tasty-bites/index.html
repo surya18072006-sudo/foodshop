@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="copyright" content="Copyright © 2026 Tasty Bites, Bengaluru. All rights reserved." />
+  <title>Tasty Bites | Pizza, Club Sandwich, Burgers & Combos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #EAEAE8;
+      --bg-white: #FFFFFF;
+      --card-lavender: #DCD9E2;
+      --card-lavender-hover: #D4D0DB;
+      --espresso: #3D2417;
+      --charcoal: #4A3B32;
+      --muted-text: #5E5048;
+      --saffron: #F4A938;
+      --saffron-deep: #EA580C;
+      --veg-green: #16A34A;
+      --nonveg-red: #DC2626;
+      --shadow-soft: 0 12px 30px rgba(61, 36, 23, 0.08);
+      --shadow-badge: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--espresso);
+      background-color: var(--bg-paper);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .paper-section {
+      position: relative;
+      background-color: var(--bg-paper);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.065'/%3E%3C/svg%3E");
+    }
+
+    .white-section {
+      position: relative;
+      background-color: var(--bg-white);
+    }
+
+    .wave-divider {
+      display: block;
+      width: 100%;
+      height: 55px;
+      line-height: 0;
+      overflow: hidden;
+    }
+    .wave-divider svg { width: 100%; height: 100%; display: block; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+
+    /* Sticky Single-Line Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(61, 36, 23, 0.08);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      height: 72px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--espresso);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 10px rgba(234, 88, 12, 0.28));
+    }
+    .brand-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.4px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--charcoal);
+      font-weight: 700;
+      font-size: 0.96rem;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--saffron-deep); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .cta-order-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--saffron), #F0931B);
+      color: var(--espresso);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 5px 16px rgba(244, 169, 56, 0.38);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-order-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(244, 169, 56, 0.48);
+    }
+    .cta-badge {
+      background: var(--espresso);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 5px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--saffron);
+      color: var(--espresso);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      box-shadow: 0 4px 14px rgba(244, 169, 56, 0.35);
+    }
+    .btn-pill:hover {
+      transform: translateY(-2px);
+      background: #f5b34c;
+      box-shadow: 0 8px 20px rgba(244, 169, 56, 0.45);
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--espresso);
+      border: 2px solid rgba(61, 36, 23, 0.18);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: var(--card-lavender);
+      border-color: var(--espresso);
+      box-shadow: none;
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: 1px solid rgba(61, 36, 23, 0.2);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--espresso);
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: #fff;
+      padding: 16px 20px;
+      border-top: 1px solid #eee;
+      gap: 12px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--espresso);
+      font-weight: 700;
+      padding: 6px 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 42px 0 44px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--saffron-deep);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+      line-height: 1.08;
+      color: var(--espresso);
+      margin-bottom: 16px;
+    }
+    .hero h1 .script-accent {
+      font-family: 'Caveat', cursive;
+      color: var(--saffron-deep);
+      font-size: 1.18em;
+      font-weight: 700;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--charcoal);
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .hero-ctas .btn-pill { padding: 13px 26px; font-size: 0.96rem; }
+
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .trust-pill {
+      background: rgba(255,255,255,0.85);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--espresso);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(61,36,23,0.08);
+    }
+
+    /* Hero Spotlight Frame */
+    .hero-spotlight {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      aspect-ratio: 3 / 3.8;
+      max-height: 440px;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 20px 44px rgba(35, 18, 12, 0.22);
+      background: #1A110E;
+    }
+    .hero-spotlight img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-spotlight-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      color: #fff;
+    }
+    .hero-spotlight-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(18, 10, 6, 0.94), transparent);
+      padding: 40px 20px 18px;
+      color: #fff;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .hero-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: rgba(61, 36, 23, 0.22);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .hero-dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--saffron-deep);
+    }
+
+    /* MENU SECTION */
+    .menu-section {
+      padding: 28px 0 64px;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+    .section-head .script-tag {
+      font-family: 'Caveat', cursive;
+      font-size: 1.85rem;
+      color: var(--saffron-deep);
+      display: block;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .section-head h2 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      color: var(--espresso);
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--muted-text);
+      font-size: 0.96rem;
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .search-veg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 720px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(61, 36, 23, 0.14);
+      background: #FAF9FB;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--espresso);
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--saffron-deep); background: #fff; }
+    .search-box span {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .diet-toggle {
+      display: inline-flex;
+      background: #F3F1F5;
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+    .diet-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--charcoal);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .diet-btn.active {
+      background: #fff;
+      color: var(--espresso);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .diet-dot {
+      width: 13px; height: 13px;
+      border: 1.5px solid var(--veg-green);
+      border-radius: 3px;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .diet-dot::after {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--veg-green);
+    }
+    .diet-dot.nonveg { border-color: var(--nonveg-red); }
+    .diet-dot.nonveg::after { background: var(--nonveg-red); }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .cat-pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(61, 36, 23, 0.12);
+      background: #fff;
+      color: var(--charcoal);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-pill.active, .cat-pill:hover {
+      background: var(--espresso);
+      color: #fff;
+      border-color: var(--espresso);
+    }
+
+    /* 6-ITEM BALANCED 3x2 GRID */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .food-card {
+      background: var(--card-lavender);
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      box-shadow: 0 10px 26px rgba(61, 36, 23, 0.08);
+    }
+    .food-card:hover {
+      transform: translateY(-6px);
+      background: var(--card-lavender-hover);
+      box-shadow: 0 18px 36px rgba(61, 36, 23, 0.14);
+    }
+
+    .card-image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.6;
+      background: #1B120F;
+      overflow: hidden;
+    }
+    .card-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .food-card:hover .card-image-wrap img {
+      transform: scale(1.04);
+    }
+    .card-img-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #fff;
+    }
+    .card-img-fallback span {
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      color: var(--saffron);
+      margin-bottom: 4px;
+    }
+    .card-img-fallback strong {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .card-img-fallback button {
+      background: rgba(255,255,255,0.16);
+      border: 1px dashed rgba(255,255,255,0.6);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .card-img-fallback button:hover {
+      background: var(--saffron);
+      color: var(--espresso);
+      border-style: solid;
+    }
+
+    .price-circle {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      width: 74px;
+      height: 74px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-badge);
+      z-index: 3;
+      text-align: center;
+      line-height: 1.05;
+    }
+    .price-circle .lbl {
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--muted-text);
+      text-transform: uppercase;
+    }
+    .price-circle .amt {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--espresso);
+      margin-top: 1px;
+    }
+    .price-circle .sub {
+      font-size: 0.52rem;
+      font-weight: 700;
+      color: #887A72;
+    }
+
+    .dish-tag-float {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 3;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: var(--saffron);
+      color: var(--espresso);
+      padding: 5px 11px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    }
+
+    .card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .card-script-cat {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--saffron-deep);
+      line-height: 1;
+    }
+    .card-dish-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      color: var(--espresso);
+      margin-bottom: 8px;
+      letter-spacing: -0.4px;
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      line-height: 1.48;
+      color: var(--charcoal);
+      margin-bottom: 18px;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .order-pill-btn {
+      background: var(--saffron);
+      color: var(--espresso);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(244, 169, 56, 0.35);
+      transition: transform 0.18s, background 0.18s;
+    }
+    .order-pill-btn:hover {
+      transform: scale(1.05);
+      background: #f6b54b;
+    }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--espresso);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px;
+      gap: 10px;
+    }
+    .qty-stepper button {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--saffron);
+      color: var(--espresso);
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+    .qty-stepper span {
+      font-weight: 800;
+      font-size: 0.9rem;
+      min-width: 16px;
+      text-align: center;
+    }
+
+    .carousel-hint {
+      display: none;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted-text);
+    }
+
+    /* Order & Booking Section */
+    .booking-section { padding: 40px 0 70px; }
+    .booking-box {
+      background: #FFFFFF;
+      border-radius: 30px;
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+    }
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #F3F1F5;
+      padding: 6px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--charcoal);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-tab.active {
+      background: var(--espresso);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(61,36,23,0.18);
+    }
+
+    .cart-summary-list {
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 16px;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(61, 36, 23, 0.12);
+      gap: 10px;
+    }
+    .cart-row-info strong { font-size: 0.94rem; display: block; }
+    .cart-row-info small { color: var(--muted-text); font-size: 0.8rem; }
+    .bill-breakdown {
+      background: #FAF8FB;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+    }
+    .bill-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: var(--charcoal);
+    }
+    .bill-total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1.5px solid rgba(61,36,23,0.12);
+      font-weight: 900;
+      font-size: 1.08rem;
+      color: var(--espresso);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-full { grid-column: 1 / -1; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(61, 36, 23, 0.14);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--espresso);
+      background: #FCFBFC;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--saffron-deep);
+      background: #fff;
+    }
+    .checkout-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .checkout-btns .btn-pill { flex: 1 1 180px; padding: 13px 18px; }
+    .btn-wa {
+      background: #16A34A;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+    }
+    .btn-wa:hover { background: #15803D; }
+
+    /* Why Us & Reviews */
+    .features-reviews { padding: 36px 0 60px; }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 44px;
+    }
+    .info-card {
+      background: var(--card-lavender);
+      border-radius: 24px;
+      padding: 24px;
+      transition: transform 0.2s;
+    }
+    .info-card:hover { transform: translateY(-4px); }
+    .info-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: #fff;
+      display: grid; place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .info-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+    .info-card p { font-size: 0.88rem; color: var(--charcoal); }
+
+    .review-card {
+      background: #FAF9FB;
+      border: 1.5px solid rgba(61, 36, 23, 0.08);
+      border-radius: 24px;
+      padding: 22px;
+    }
+    .stars { color: #F59E0B; font-size: 1rem; margin-bottom: 8px; }
+    .review-card p { font-size: 0.9rem; color: var(--charcoal); margin-bottom: 12px; }
+    .reviewer { font-weight: 800; font-size: 0.86rem; color: var(--espresso); }
+
+    /* Contact Section */
+    .contact-section { padding: 40px 0 70px; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .contact-panel {
+      background: #fff;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+    .contact-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--card-lavender);
+      display: grid; place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .map-placeholder {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #EDEBF1, #DCD9E2);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      border: 1.5px dashed rgba(61, 36, 23, 0.2);
+    }
+
+    /* Footer with Social Media Icons & Verified Copyright */
+    footer {
+      background: var(--espresso);
+      color: #EAEAE8;
+      padding: 50px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1.15fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    footer h4 {
+      font-family: 'Outfit', sans-serif;
+      color: var(--saffron);
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+    footer p, footer a.footer-link {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 7px;
+      transition: color 0.2s;
+    }
+    footer a.footer-link:hover { color: #fff; }
+    .footer-shop-link {
+      color: var(--saffron) !important;
+      font-weight: 700;
+    }
+    .footer-shop-link:hover {
+      color: #fff !important;
+      text-decoration: underline !important;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      display: inline-grid;
+      place-items: center;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .social-btn:hover {
+      background: var(--saffron);
+      color: var(--espresso);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.72);
+    }
+    .verified-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(22, 163, 74, 0.2);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86EFAC;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .legal-links {
+      display: flex;
+      gap: 16px;
+    }
+    .legal-links button {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.72);
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .legal-links button:hover { color: var(--saffron); }
+
+    /* Confirmation & Legal Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 15, 10, 0.55);
+      z-index: 990;
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: grid; }
+    .modal-card {
+      background: #fff;
+      border-radius: 28px;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .booking-box, .contact-grid, .three-col, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: inline-flex; }
+      .brand-name { font-size: 1.2rem; }
+      .cta-order-btn { padding: 8px 14px; font-size: 0.84rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 680px) {
+      .menu-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 18px;
+        padding: 4px 16px 16px;
+        margin: 0 -20px;
+        scrollbar-width: none;
+      }
+      .menu-grid::-webkit-scrollbar { display: none; }
+      .food-card {
+        flex: 0 0 80%;
+        scroll-snap-align: center;
+      }
+      .carousel-hint { display: block; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Single-Line Sticky Header -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tbGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F4A938"/>
+                <stop offset="100%" stop-color="#EA580C"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#tbGrad)"/>
+            <path d="M18 15 C17 12, 20 11, 19 8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <path d="M24 14 C23 11, 26 9.5, 25 6.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <path d="M30 15 C29 12, 32 11, 31 8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <path d="M11 27 C11 19.5, 16.8 17, 24 17 C31.2 17, 37 19.5, 37 27 Z" fill="#FFFFFF"/>
+            <path d="M12 29.5 H36 C36 34.5, 31 38, 24 38 C17 38, 12 34.5, 12 29.5 Z" fill="#3D2417"/>
+            <circle cx="24" cy="15.5" r="2.2" fill="#3D2417"/>
+          </svg>
+        </div>
+        <span class="brand-name">Tasty Bites</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#order-book" class="cta-order-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Book Order</span>
+          <span class="cta-badge" id="nav-cart-count">0</span>
+        </a>
+        <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#home" onclick="toggleMobileMenu()">Home</a>
+      <a href="#menu" onclick="toggleMobileMenu()">Menu</a>
+      <a href="#order-book" onclick="toggleMobileMenu()">Book Order</a>
+      <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+    </div>
+  </header>
+
+  <!-- TOP TEXTURED PAPER SECTION: HERO -->
+  <section id="home" class="paper-section hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-kicker">🔥 Tasty Bites • Freshly Made &amp; Delivered Fast</div>
+        <h1>Love at First <span class="script-accent">Bite</span> — Pizza, Burgers &amp; Combos!</h1>
+        <p>Lowkey obsessed, highkey hungry? Explore our Spicy Cheesy Pizza, Chicken Club Sandwich, Spicy Cheese Burgers, and Satisfying Combo Meals. Order online in seconds.</p>
+
+        <div class="hero-ctas">
+          <a href="#menu" class="btn-pill">Explore Food Menu</a>
+          <a href="#order-book" class="btn-pill btn-outline" onclick="setOrderMode('Delivery')">🛍️ Book Order</a>
+        </div>
+
+        <div class="trust-badges">
+          <span class="trust-pill">⭐ 4.9 Rated (1,200+ Reviews)</span>
+          <span class="trust-pill">🧀 100% Real Cheese</span>
+          <span class="trust-pill">🔥 Served Piping Hot</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-spotlight" id="hero-spotlight">
+          <img id="hero-img" src="" alt="Featured Food" />
+          <div class="hero-spotlight-fallback" id="hero-fallback">
+            <span style="font-family:'Caveat',cursive; font-size:1.8rem; color:var(--saffron);" id="hero-fb-cat"></span>
+            <strong style="font-family:'Outfit',sans-serif; font-size:1.8rem; margin-bottom:10px;" id="hero-fb-title"></strong>
+          </div>
+          <div class="hero-spotlight-caption">
+            <div>
+              <span style="font-family:'Caveat',cursive; font-size:1.3rem; color:var(--saffron); display:block; line-height:1;" id="hero-cap-sub"></span>
+              <strong style="font-family:'Outfit',sans-serif; font-size:1.2rem;" id="hero-cap-title"></strong>
+            </div>
+            <button class="order-pill-btn" id="hero-cap-btn" style="padding:8px 14px; font-size:0.75rem;">+ Order</button>
+          </div>
+        </div>
+        <div class="hero-dots" id="hero-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organic White Wave Transition -->
+  <div class="paper-section">
+    <div class="wave-divider">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path fill="#FFFFFF" d="M0,36 C240,85 480,0 720,38 C960,76 1200,8 1440,42 L1440,80 L0,80 Z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- MIDDLE WHITE SECTION: YOUR 6 SIGNATURE ITEMS -->
+  <section id="menu" class="white-section menu-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="script-tag">Fresh • Spicy • Cheesy</span>
+        <h2>Our Signature Food Menu</h2>
+        <p>Every meal satisfies your cravings—pick your favorites and tap Order Now.</p>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="search-veg-row">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="search-input" placeholder="Search pizza, club sandwich, burger, combo..." oninput="renderMenu()" />
+          </div>
+
+          <div class="diet-toggle" role="group" aria-label="Dietary preference">
+            <button class="diet-btn active" onclick="setDietFilter('All', this)">All</button>
+            <button class="diet-btn" onclick="setDietFilter('Veg', this)"><span class="diet-dot"></span> Veg</button>
+            <button class="diet-btn" onclick="setDietFilter('Non-Veg', this)"><span class="diet-dot nonveg"></span> Non-Veg</button>
+          </div>
+        </div>
+
+        <div class="category-pills">
+          <button class="cat-pill active" onclick="setCategoryFilter('All', this)">All Items (6)</button>
+          <button class="cat-pill" onclick="setCategoryFilter('Pizza', this)">🍕 Pizza</button>
+          <button class="cat-pill" onclick="setCategoryFilter('Sandwich', this)">🥪 Sandwich</button>
+          <button class="cat-pill" onclick="setCategoryFilter('Burgers', this)">🍔 Burgers</button>
+          <button class="cat-pill" onclick="setCategoryFilter('Combos', this)">🍟 Combos</button>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="menu-grid"></div>
+      <div class="carousel-hint">← Swipe sideways to explore all 6 specials →</div>
+    </div>
+  </section>
+
+  <!-- Organic Paper Wave Transition -->
+  <div class="white-section">
+    <div class="wave-divider">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path fill="#EAEAE8" d="M0,25 C320,82 600,5 920,46 C1160,76 1320,20 1440,38 L1440,80 L0,80 Z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- BOTTOM TEXTURED PAPER SECTION: BOOK ORDER -->
+  <section id="order-book" class="paper-section booking-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="script-tag">Fast &amp; Flexible</span>
+        <h2>Book Order Online</h2>
+        <p>Switch between Home Delivery, Counter Takeaway, or Pre-Booked Slot below.</p>
+      </div>
+
+      <div class="booking-box">
+        <div>
+          <h3 style="font-family:'Outfit',sans-serif; font-weight:800; margin-bottom:12px;">Your Order Basket</h3>
+          <div class="cart-summary-list" id="inline-cart-list">
+            <p style="color:var(--muted-text); font-size:0.9rem;">Your basket is empty. Add items from our menu above!</p>
+          </div>
+
+          <div class="bill-breakdown">
+            <div class="bill-line"><span>Item Subtotal</span><span>₹<span id="bill-subtotal">0</span></span></div>
+            <div class="bill-line"><span>GST (5%)</span><span>₹<span id="bill-tax">0</span></span></div>
+            <div class="bill-line"><span id="delivery-label">Delivery Fee (Free ≥ ₹499)</span><span>₹<span id="bill-delivery">0</span></span></div>
+            <div class="bill-total"><span>Grand Total</span><span>₹<span id="bill-total">0</span></span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="mode-tabs">
+            <button type="button" class="mode-tab active" data-mode="Delivery" onclick="setOrderMode('Delivery')">🛵 Delivery</button>
+            <button type="button" class="mode-tab" data-mode="Takeaway" onclick="setOrderMode('Takeaway')">🛍️ Takeaway</button>
+            <button type="button" class="mode-tab" data-mode="Table Booking" onclick="setOrderMode('Table Booking')">🍽️ Pre-Book Slot</button>
+          </div>
+
+          <form id="checkout-form" onsubmit="handleOrderSubmit(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label for="cust-name">Full Name *</label>
+                <input type="text" id="cust-name" placeholder="e.g., Aarav Sharma" required />
+              </div>
+              <div class="field">
+                <label for="cust-phone">Phone / WhatsApp *</label>
+                <input type="tel" id="cust-phone" placeholder="e.g., 98765 43210" required />
+              </div>
+
+              <div class="field form-full" id="field-address-wrap">
+                <label for="cust-address" id="address-label">Delivery Address *</label>
+                <input type="text" id="cust-address" placeholder="House/Flat No, Street, Landmark, Bengaluru" required />
+              </div>
+
+              <div class="field" id="field-date-wrap" style="display:none;">
+                <label for="book-date">Booking Date *</label>
+                <input type="date" id="book-date" />
+              </div>
+              <div class="field" id="field-time-wrap" style="display:none;">
+                <label for="book-time">Time Slot *</label>
+                <select id="book-time">
+                  <option value="12:30 PM">12:30 PM (Lunch)</option>
+                  <option value="01:30 PM">01:30 PM (Lunch)</option>
+                  <option value="07:30 PM" selected>07:30 PM (Dinner)</option>
+                  <option value="08:30 PM">08:30 PM (Dinner)</option>
+                  <option value="09:30 PM">09:30 PM (Late Dinner)</option>
+                </select>
+              </div>
+              <div class="field" id="field-guests-wrap" style="display:none;">
+                <label for="book-guests">Number of Guests</label>
+                <select id="book-guests">
+                  <option>2 Guests</option>
+                  <option>4 Guests</option>
+                  <option>6 Guests</option>
+                  <option>8+ Guests</option>
+                </select>
+              </div>
+              <div class="field" id="field-seating-wrap" style="display:none;">
+                <label for="book-seating">Seating Preference</label>
+                <select id="book-seating">
+                  <option>Indoor AC Counter</option>
+                  <option>Garden Patio</option>
+                  <option>Family Corner</option>
+                </select>
+              </div>
+
+              <div class="field form-full">
+                <label for="cust-notes">Cooking / Special Instructions</label>
+                <textarea id="cust-notes" rows="2" placeholder="e.g., Extra cheese dip, less spicy, extra ketchup..."></textarea>
+              </div>
+            </div>
+
+            <div class="checkout-btns">
+              <button type="submit" class="btn-pill">Confirm Book Order</button>
+              <button type="button" class="btn-pill btn-wa" onclick="sendWhatsAppOrder()">💬 Send via WhatsApp</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- White Wave Transition -->
+  <div class="paper-section">
+    <div class="wave-divider">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path fill="#FFFFFF" d="M0,45 C300,5 620,78 960,30 C1180,0 1340,48 1440,35 L1440,80 L0,80 Z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- WHY CHOOSE US & CUSTOMER REVIEWS -->
+  <section id="reviews" class="white-section features-reviews">
+    <div class="container">
+      <div class="section-head">
+        <span class="script-tag">The Tasty Bites Promise</span>
+        <h2>Why Food Lovers Choose Us</h2>
+      </div>
+
+      <div class="three-col">
+        <div class="info-card">
+          <div class="info-icon">🧀</div>
+          <h3>Molten Real Cheese</h3>
+          <p>Generous cheese pulls on every pizza and rich cheddar melts layered into our crispy burgers and sandwiches.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🔥</div>
+          <h3>Cooked Fresh to Order</h3>
+          <p>Crispy golden chicken fillets, hand-stretched pizza dough, and piping hot fries made right when you order.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">⚡</div>
+          <h3>Fast Delivery &amp; Pickup</h3>
+          <p>30-minute express delivery across Indiranagar &amp; Koramangala, plus instant counter pickup.</p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-bottom:24px;">
+        <h2>What Our Customers Say</h2>
+      </div>
+
+      <div class="three-col" style="margin-bottom: 10px;">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"The Spicy Cheesy Pizza and Chicken Club Sandwich are next level! Arrived hot with tons of melted cheese."</p>
+          <span class="reviewer">— Priya Menon, Indiranagar</span>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Ordered the Combo For Cravings and Meal Box for movie night—juicy burgers, crispy fries &amp; chilled drink!"</p>
+          <span class="reviewer">— Rohan Kulkarni, HSR Layout</span>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"The Premium Burger Meal with special dipping sauce tastes amazing. Super quick WhatsApp ordering too."</p>
+          <span class="reviewer">— Sneha Iyer, Domlur</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paper Wave Transition -->
+  <div class="white-section">
+    <div class="wave-divider">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path fill="#EAEAE8" d="M0,25 C340,75 680,10 1020,52 C1220,76 1360,24 1440,40 L1440,80 L0,80 Z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- CONTACT & LOCATION SECTION -->
+  <section id="contact" class="paper-section contact-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="script-tag">Visit or Say Hello</span>
+        <h2>Contact &amp; Location</h2>
+        <p>Planning a party, bulk burger order, or catering? Reach out anytime.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-panel">
+          <h3 style="font-family:'Outfit',sans-serif; font-weight:800; margin-bottom:18px;">Tasty Bites — Indiranagar</h3>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <strong>Address</strong>
+              <p style="font-size:0.9rem; color:var(--charcoal);">42, 100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka 560038</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <strong>Phone &amp; WhatsApp Orders</strong>
+              <p style="font-size:0.9rem;"><a href="tel:+919876543210" style="color:var(--saffron-deep); font-weight:700; text-decoration:none;">+91 98765 43210</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">🕒</div>
+            <div>
+              <strong>Opening Hours</strong>
+              <p style="font-size:0.9rem; color:var(--charcoal);">Mon – Sun: 10:00 AM – 11:30 PM</p>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+            <a href="tel:+919876543210" class="btn-pill">📞 Call Now</a>
+            <a href="https://wa.me/919876543210?text=Hi%20Tasty%20Bites!%20I%20have%20an%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-pill btn-wa">💬 Chat on WhatsApp</a>
+          </div>
+
+          <div class="map-placeholder">
+            <strong style="display:block; margin-bottom:4px;">🗺️ Indiranagar, Bengaluru</strong>
+            <span style="font-size:0.84rem; color:var(--charcoal); display:block; margin-bottom:10px;">200m from Indiranagar Metro Station</span>
+            <a href="https://maps.google.com/?q=100+Feet+Road+Indiranagar+Bengaluru" target="_blank" rel="noopener noreferrer" class="btn-pill btn-outline" style="padding:8px 16px; font-size:0.8rem;">Open in Google Maps ↗</a>
+          </div>
+        </div>
+
+        <div class="contact-panel">
+          <h3 style="font-family:'Outfit',sans-serif; font-weight:800; margin-bottom:18px;">Send a Message / Catering Inquiry</h3>
+          <form id="contact-form" onsubmit="handleContactSubmit(event)">
+            <div class="form-grid">
+              <div class="field form-full">
+                <label for="inq-name">Your Name *</label>
+                <input type="text" id="inq-name" placeholder="Enter your name" required />
+              </div>
+              <div class="field">
+                <label for="inq-email">Email Address *</label>
+                <input type="email" id="inq-email" placeholder="you@example.com" required />
+              </div>
+              <div class="field">
+                <label for="inq-phone">Phone Number *</label>
+                <input type="tel" id="inq-phone" placeholder="+91 98765 43210" required />
+              </div>
+              <div class="field form-full">
+                <label for="inq-msg">Message / Event Details *</label>
+                <textarea id="inq-msg" rows="4" placeholder="Tell us about your feedback, party booking, or catering inquiry..." required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn-pill" style="margin-top:14px; width:100%;">Send Message</button>
+            <p id="contact-feedback" style="display:none; margin-top:12px; color:var(--veg-green); font-weight:700; font-size:0.9rem; text-align:center;"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER WITH SOCIAL MEDIA ICONS & VERIFIED COPYRIGHT -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Tasty Bites</h4>
+          <p>Spicy cheesy pizzas, crispy club sandwiches, gourmet burgers, and satisfying combo meals crafted fresh daily in Bengaluru.</p>
+          <p style="margin-top:8px;">📧 hello@tastybites.in &nbsp;|&nbsp; 📞 +91 98765 43210</p>
+
+          <!-- Social Media Icon Bar -->
+          <div class="social-row" aria-label="Social Media Links">
+            <a class="social-btn" href="https://instagram.com/tastybites.blr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a class="social-btn" href="https://facebook.com/tastybites.blr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a class="social-btn" href="https://youtube.com/@tastybites.blr" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+            </a>
+            <a class="social-btn" href="https://x.com/tastybites_blr" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <a class="footer-link" href="#home">Home</a>
+          <a class="footer-link" href="#menu">Food Menu</a>
+          <a class="footer-link" href="#order-book">Book Order</a>
+          <a class="footer-link" href="#reviews">Customer Reviews</a>
+          <a class="footer-link" href="#contact">Contact &amp; Location</a>
+        </div>
+
+        <div>
+          <h4>Our Shops &amp; Delivery</h4>
+          <a class="footer-link footer-shop-link" href="https://spectacular-sorbet-fec86f.netlify.app/" target="_blank" rel="noopener noreferrer">Visit Our Other Food Shop ↗</a>
+          <a class="footer-link" href="#order-book">Direct Website Ordering</a>
+          <a class="footer-link" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">WhatsApp Express Order</a>
+          <a class="footer-link" href="#contact">Available on Swiggy &amp; Zomato</a>
+        </div>
+      </div>
+
+      <!-- Verified Copyright & Legal Bar -->
+      <div class="footer-bottom">
+        <div class="verified-copy">
+          <span>© <span id="copy-year">2026</span> <strong>Tasty Bites</strong>, Bengaluru. All rights reserved.</span>
+          <span class="verified-pill">✔ Verified Brand &amp; Copyright</span>
+        </div>
+        <div class="legal-links">
+          <button type="button" onclick="openLegalModal('privacy')">Privacy Policy</button>
+          <button type="button" onclick="openLegalModal('terms')">Terms &amp; Copyright</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ORDER CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal-card">
+      <div style="font-size:3rem; margin-bottom:8px;">🎉</div>
+      <h3 style="font-family:'Outfit',sans-serif; font-size:1.6rem; font-weight:900; margin-bottom:8px;" id="modal-title">Order Confirmed!</h3>
+      <p style="font-size:0.92rem; color:var(--charcoal); margin-bottom:16px;" id="modal-summary"></p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-pill btn-wa" id="modal-wa-btn">💬 Open in WhatsApp</button>
+        <button class="btn-pill btn-outline" onclick="closeModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGAL / COPYRIGHT VERIFICATION MODAL -->
+  <div class="modal-overlay" id="legal-modal">
+    <div class="modal-card" style="text-align:left;">
+      <h3 style="font-family:'Outfit',sans-serif; font-size:1.35rem; font-weight:900; margin-bottom:10px;" id="legal-title"></h3>
+      <p style="font-size:0.88rem; color:var(--charcoal); line-height:1.6; margin-bottom:18px;" id="legal-body"></p>
+      <button class="btn-pill" style="width:100%;" onclick="document.getElementById('legal-modal').classList.remove('open')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function showToast(msg, withLink){
+      var t=document.getElementById('tb-toast');
+      if(!t){t=document.createElement('div');t.id='tb-toast';
+        t.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#3D2417;color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;font-size:.9rem;z-index:2000;max-width:90%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)';
+        document.body.appendChild(t);}
+      t.textContent=msg;
+      if(withLink){var a=document.createElement('a');a.href='#order-book';a.textContent=' View basket →';
+        a.style.cssText='color:#F4A938;margin-left:6px;text-decoration:underline';
+        a.onclick=function(){t.style.display='none'};t.appendChild(a);}
+      t.style.display='block';
+      clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},3500);
+    }
+  </script>
+  <script>
+    const WHATSAPP_NUMBER = "919876543210";
+
+    // Auto-verify current copyright year
+    document.getElementById("copy-year").textContent = Math.max(2026, new Date().getFullYear());
+
+    const menuItems = [
+      {
+        id: 1,
+        category: "Pizza",
+        scriptCat: "Love at First Bite",
+        title: "Spicy Cheesy Pizza",
+        veg: true,
+        price: 299,
+        tag: "Spicy & Cheesy",
+        defaultSrc: "images/pizza.jpg",
+        bg: "linear-gradient(160deg, #171210 0%, #6E1A0E 65%, #C93B17 100%)",
+        desc: "Hand-stretched crust loaded with spicy tomato sauce, black olives, fresh tomatoes, chilies, and extra molten mozzarella cheese pull."
+      },
+      {
+        id: 2,
+        category: "Sandwich",
+        scriptCat: "Lowkey Obsessed",
+        title: "Chicken Club Sandwich",
+        veg: false,
+        price: 229,
+        tag: "Highkey Hungry",
+        defaultSrc: "images/club-sandwich.jpg",
+        bg: "linear-gradient(160deg, #4B0609 0%, #8A0F15 65%, #3B0407 100%)",
+        desc: "Triple-layered grilled bread stacked with crispy spiced chicken fillet, cheddar slice, crunchy lettuce, fresh tomato, and creamy mayo."
+      },
+      {
+        id: 3,
+        category: "Combos",
+        scriptCat: "Bite Rush Special",
+        title: "Combo For Cravings",
+        veg: false,
+        price: 279,
+        tag: "Flame Grilled",
+        defaultSrc: "images/combo-cravings.jpg",
+        bg: "linear-gradient(160deg, #A40606 0%, #D92B0F 65%, #5C0603 100%)",
+        desc: "Juicy double grilled patty with melted cheese, fresh crisp veggies, spicy house sauce, golden fries, and a chilled soda."
+      },
+      {
+        id: 4,
+        category: "Burgers",
+        scriptCat: "Super Delicious",
+        title: "Spicy Cheese Burger",
+        veg: false,
+        price: 249,
+        tag: "Special Promo",
+        defaultSrc: "images/spicy-burger.jpg",
+        bg: "linear-gradient(160deg, #8F0D07 0%, #D92B0F 65%, #5C0603 100%)",
+        desc: "Double crispy spicy patties smothered in overflowing melted cheddar cheese, crisp lettuce, tomatoes, and fiery red chili glaze."
+      },
+      {
+        id: 5,
+        category: "Combos",
+        scriptCat: "Satisfies Cravings",
+        title: "Satisfying Meal Box",
+        veg: false,
+        price: 350,
+        tag: "Value Box",
+        defaultSrc: "images/meal-box.jpg",
+        bg: "linear-gradient(160deg, #D90416 0%, #9E0310 65%, #520208 100%)",
+        desc: "2 sesame burgers, 1 classic mustard hotdog, golden crispy fries, tangy ketchup dip, and a chilled soft drink."
+      },
+      {
+        id: 6,
+        category: "Combos",
+        scriptCat: "Fresh • Tasty",
+        title: "Premium Burger Meal",
+        veg: false,
+        price: 329,
+        tag: "100% Premium",
+        defaultSrc: "images/premium-burger.jpg",
+        bg: "linear-gradient(160deg, #4D1E63 0%, #2C0E3A 70%, #1B0724 100%)",
+        desc: "Flame-grilled gourmet patty with melted cheese, caramelized onions, seasoned fries, special signature sauce, and chilled soda."
+      }
+    ];
+
+    let activeCategory = "All";
+    let activeDiet = "All";
+    let orderMode = "Delivery";
+    let cart = [];
+    let currentSlideId = 1;
+
+
+    function getItemImageSrc(item) {
+      return item.defaultSrc;
+    }
+
+
+
+
+
+    function renderHeroSpotlight() {
+      const item = menuItems.find(m => m.id === currentSlideId) || menuItems[0];
+      const imgEl = document.getElementById("hero-img");
+      const fbEl = document.getElementById("hero-fallback");
+
+      fbEl.style.background = item.bg;
+      document.getElementById("hero-fb-cat").textContent = item.scriptCat;
+      document.getElementById("hero-fb-title").textContent = item.title;
+      document.getElementById("hero-cap-sub").textContent = `${item.scriptCat} • ₹${item.price}/-`;
+      document.getElementById("hero-cap-title").textContent = item.title;
+      document.getElementById("hero-cap-btn").onclick = () => addToCart(item.id);
+
+      imgEl.style.display = "block";
+      fbEl.style.display = "none";
+      imgEl.onerror = function() {
+        imgEl.style.display = "none";
+        fbEl.style.display = "flex";
+      };
+      imgEl.src = getItemImageSrc(item);
+
+      document.getElementById("hero-dots").innerHTML = menuItems.map(m =>
+        `<button class="hero-dot ${m.id === currentSlideId ? 'active' : ''}" onclick="setHeroSlide(${m.id})" aria-label="${m.title}"></button>`
+      ).join("");
+    }
+
+    function setHeroSlide(id) {
+      currentSlideId = id;
+      renderHeroSpotlight();
+    }
+
+    setInterval(() => {
+      currentSlideId = (currentSlideId % menuItems.length) + 1;
+      renderHeroSpotlight();
+    }, 4500);
+
+    function setCategoryFilter(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderMenu();
+    }
+
+    function setDietFilter(diet, btn) {
+      activeDiet = diet;
+      document.querySelectorAll(".diet-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menu-grid");
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
+
+      const filtered = menuItems.filter(item => {
+        const matchCat = activeCategory === "All" || item.category === activeCategory;
+        const matchDiet = activeDiet === "All" || (activeDiet === "Veg" ? item.veg : !item.veg);
+        const matchSearch = !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query);
+        return matchCat && matchDiet && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--muted-text); font-weight:700;">No dishes match your filter. Try choosing "All Items (6)".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const inCart = cart.find(c => c.id === item.id);
+        const actionHTML = inCart
+          ? `<div class="qty-stepper">
+               <button onclick="updateQty(${item.id}, -1)" aria-label="Decrease">−</button>
+               <span>${inCart.qty}</span>
+               <button onclick="updateQty(${item.id}, 1)" aria-label="Increase">+</button>
+             </div>`
+          : `<button class="order-pill-btn" onclick="addToCart(${item.id})">ORDER NOW</button>`;
+
+        return `
+          <article class="food-card">
+            <div class="card-image-wrap">
+              <span class="dish-tag-float">${item.tag}</span>
+              <img src="${getItemImageSrc(item)}" alt="${item.title}"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="card-img-fallback" style="background:${item.bg};">
+                <span>${item.scriptCat}</span>
+                <strong>${item.title}</strong>
+              </div>
+              <div class="price-circle">
+                <span class="lbl">PRICE</span>
+                <span class="amt">₹${item.price}/-</span>
+                <span class="sub">+ GST</span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div>
+                <div class="card-title-row">
+                  <div class="card-script-cat">${item.scriptCat}</div>
+                  <span class="diet-dot ${item.veg ? '' : 'nonveg'}" title="${item.veg ? 'Vegetarian' : 'Non-Vegetarian'}"></span>
+                </div>
+                <h3 class="card-dish-title">${item.title}</h3>
+                <p class="card-desc">${item.desc}</p>
+              </div>
+              <div class="card-actions">
+                ${actionHTML}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const item = menuItems.find(m => m.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      syncAllUI();
+      showToast("✓ " + item.title + " added to basket", true);
+    }
+
+    function updateQty(id, delta) {
+      const existing = cart.find(c => c.id === id);
+      if (!existing) return;
+      existing.qty += delta;
+      if (existing.qty <= 0) cart = cart.filter(c => c.id !== id);
+      syncAllUI();
+    }
+
+    function calculateBill() {
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const tax = Math.round(subtotal * 0.05);
+      const delivery = (orderMode === "Delivery" && subtotal > 0 && subtotal < 499) ? 35 : 0;
+      const total = subtotal + tax + delivery;
+      return { subtotal, tax, delivery, total };
+    }
+
+    function syncAllUI() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("nav-cart-count").textContent = totalQty;
+
+      const { subtotal, tax, delivery, total } = calculateBill();
+      document.getElementById("bill-subtotal").textContent = subtotal;
+      document.getElementById("bill-tax").textContent = tax;
+      document.getElementById("bill-delivery").textContent = delivery;
+      document.getElementById("bill-total").textContent = total;
+
+      const listHTML = cart.length === 0
+        ? `<p style="color:var(--muted-text); font-size:0.9rem;">Your basket is empty. Add items from our menu above!</p>`
+        : cart.map(item => `
+            <div class="cart-row">
+              <div class="cart-row-info">
+                <strong>${item.title}</strong>
+                <small>₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</small>
+              </div>
+              <div class="qty-stepper">
+                <button type="button" onclick="updateQty(${item.id}, -1)">−</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="updateQty(${item.id}, 1)">+</button>
+              </div>
+            </div>
+          `).join("");
+
+      document.getElementById("inline-cart-list").innerHTML = listHTML;
+      renderMenu();
+    }
+
+    function setOrderMode(mode) {
+      orderMode = mode;
+      document.querySelectorAll(".mode-tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.mode === mode);
+      });
+
+      const addrWrap = document.getElementById("field-address-wrap");
+      const addrInput = document.getElementById("cust-address");
+      const addrLabel = document.getElementById("address-label");
+      const dateWrap = document.getElementById("field-date-wrap");
+      const timeWrap = document.getElementById("field-time-wrap");
+      const guestsWrap = document.getElementById("field-guests-wrap");
+      const seatingWrap = document.getElementById("field-seating-wrap");
+      const delLabel = document.getElementById("delivery-label");
+
+      if (mode === "Delivery") {
+        addrWrap.style.display = "block";
+        addrInput.required = true;
+        addrLabel.textContent = "Delivery Address *";
+        addrInput.placeholder = "House/Flat No, Street, Landmark, Bengaluru";
+        dateWrap.style.display = "none";
+        timeWrap.style.display = "none";
+        guestsWrap.style.display = "none";
+        seatingWrap.style.display = "none";
+        delLabel.textContent = "Delivery Fee (Free ≥ ₹499)";
+      } else if (mode === "Takeaway") {
+        addrWrap.style.display = "block";
+        addrInput.required = true;
+        addrLabel.textContent = "Preferred Pickup Time *";
+        addrInput.placeholder = "e.g., Today at 8:00 PM";
+        dateWrap.style.display = "none";
+        timeWrap.style.display = "none";
+        guestsWrap.style.display = "none";
+        seatingWrap.style.display = "none";
+        delLabel.textContent = "Pickup Fee";
+      } else {
+        addrWrap.style.display = "none";
+        addrInput.required = false;
+        dateWrap.style.display = "block";
+        timeWrap.style.display = "block";
+        guestsWrap.style.display = "block";
+        seatingWrap.style.display = "block";
+        delLabel.textContent = "Pre-Book Slot Fee";
+        if (!document.getElementById("book-date").value) {
+          document.getElementById("book-date").valueAsDate = new Date();
+        }
+      }
+      syncAllUI();
+    }
+
+    function buildWhatsAppMessage() {
+      const name = document.getElementById("cust-name").value.trim() || "Guest";
+      const phone = document.getElementById("cust-phone").value.trim() || "Not provided";
+      const notes = document.getElementById("cust-notes").value.trim();
+      const { subtotal, tax, delivery, total } = calculateBill();
+
+      let extraDetails = "";
+      if (orderMode === "Table Booking") {
+        const d = document.getElementById("book-date").value;
+        const t = document.getElementById("book-time").value;
+        const g = document.getElementById("book-guests").value;
+        const s = document.getElementById("book-seating").value;
+        extraDetails = `Date: ${d}\nTime: ${t}\nGuests: ${g}\nSeating: ${s}`;
+      } else {
+        const addr = document.getElementById("cust-address").value.trim();
+        extraDetails = `${orderMode === "Delivery" ? "Address" : "Pickup Time"}: ${addr}`;
+      }
+
+      const itemsText = cart.length > 0
+        ? cart.map(i => `• ${i.title} x${i.qty} — ₹${i.price * i.qty}`).join("\n")
+        : "No pre-ordered food items";
+
+      return `*Tasty Bites — New ${orderMode}*\n` +
+        `Name: ${name}\nPhone: ${phone}\n${extraDetails}\n` +
+        (notes ? `Instructions: ${notes}\n` : "") +
+        `\n*Items:*\n${itemsText}\n\n` +
+        `Subtotal: ₹${subtotal} | GST: ₹${tax} | Fee: ₹${delivery}\n*Grand Total: ₹${total}*`;
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      if (orderMode !== "Table Booking" && cart.length === 0) {
+        showToast("Please add at least one item to your basket before placing a delivery or takeaway order!");
+        return;
+      }
+
+      const name = document.getElementById("cust-name").value.trim();
+      const { total } = calculateBill();
+      const orderId = "TB" + Math.floor(10000 + Math.random() * 90000);
+      const msg = buildWhatsAppMessage();
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+      document.getElementById("modal-title").textContent = `${orderMode} Confirmed! (#${orderId})`;
+      document.getElementById("modal-summary").textContent =
+        `Thank you, ${name}! Your ${orderMode.toLowerCase()} request` +
+        (total > 0 ? ` (Total: ₹${total})` : "") +
+        ` is ready. Tap below to send it directly to Tasty Bites on WhatsApp.`;
+      document.getElementById("modal-wa-btn").onclick = () => window.open(waUrl, "_blank");
+      document.getElementById("confirm-modal").classList.add("open");
+    }
+
+    function sendWhatsAppOrder() {
+      const form = document.getElementById("checkout-form");
+      if (!form.reportValidity()) return;
+      if (orderMode !== "Table Booking" && cart.length === 0) {
+        showToast("Please add at least one item to your basket first!");
+        return;
+      }
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppMessage())}`;
+      window.open(waUrl, "_blank");
+    }
+
+    function closeModal() {
+      document.getElementById("confirm-modal").classList.remove("open");
+    }
+
+    function openLegalModal(type) {
+      const title = document.getElementById("legal-title");
+      const body = document.getElementById("legal-body");
+      if (type === "privacy") {
+        title.textContent = "Privacy Policy — Tasty Bites";
+        body.textContent = "Tasty Bites respects your privacy. Customer contact details (name, phone number, and delivery address) entered during ordering or inquiries are used strictly to fulfill your food orders, table reservations, and customer support requests. We never sell or share your data with third parties.";
+      } else {
+        title.textContent = "Copyright & Brand Verification";
+        body.textContent = `© ${new Date().getFullYear()} Tasty Bites (Indiranagar, Bengaluru). All website layout, branding, logos, menu descriptions, and digital assets displayed on this site belong exclusively to Tasty Bites. Unauthorized reproduction or commercial redistribution is prohibited.`;
+      }
+      document.getElementById("legal-modal").classList.add("open");
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("open");
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const fb = document.getElementById("contact-feedback");
+      fb.textContent = "✅ Thank you! Your inquiry has been received. Our team will contact you shortly.";
+      fb.style.display = "block";
+      e.target.reset();
+    }
+
+    renderHeroSpotlight();
+    syncAllUI();
+  </script>
+</body>
+</html>
